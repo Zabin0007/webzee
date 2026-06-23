@@ -83,6 +83,7 @@ function Index() {
       <Hero />
       <Marquee />
       <Services />
+      <Works />
       <WhyUs />
       <Process />
       <Stats />
