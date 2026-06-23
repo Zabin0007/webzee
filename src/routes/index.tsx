@@ -102,6 +102,7 @@ function Nav() {
         </a>
         <div className="hidden md:flex gap-8 text-sm font-medium text-muted-foreground">
           <a href="#services" className="hover:text-foreground transition-colors">Services</a>
+          <a href="#works" className="hover:text-foreground transition-colors">Works</a>
           <a href="#why" className="hover:text-foreground transition-colors">Why Us</a>
           <a href="#process" className="hover:text-foreground transition-colors">Process</a>
           <a href="#contact" className="hover:text-foreground transition-colors">Contact</a>
