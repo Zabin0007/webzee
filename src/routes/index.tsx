@@ -391,7 +391,69 @@ function CTA() {
   );
 }
 
-function Footer() {
+function Works() {
+  return (
+    <section id="works" className="px-6 lg:px-8 py-32 relative overflow-hidden">
+      <div className="max-w-7xl mx-auto">
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-6">
+          <div className="max-w-xl">
+            <span className="text-[10px] uppercase tracking-[0.25em] text-accent font-bold">/ Selected works</span>
+            <h2 className="font-heading text-4xl md:text-5xl font-bold mt-4 mb-4 tracking-tight">
+              Recent <span className="italic text-gradient-accent">case studies</span>.
+            </h2>
+            <p className="text-muted-foreground">
+              A glimpse into the products, platforms and brands we've shaped — engineered for measurable impact.
+            </p>
+          </div>
+          <a href="#contact" className="hidden md:inline-flex items-center gap-2 text-sm font-semibold text-accent hover:gap-3 transition-all">
+            Discuss your project <span aria-hidden>→</span>
+          </a>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+          {works.map((w, i) => (
+            <article
+              key={w.title}
+              className="group relative rounded-3xl border border-line-strong bg-surface overflow-hidden hover:border-accent/50 transition-colors"
+            >
+              <div className={`relative aspect-[16/10] overflow-hidden bg-linear-to-br ${w.accent}`}>
+                <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(255,255,255,0.08),transparent_60%)]" />
+                <div className="absolute inset-0 opacity-20 [background-image:linear-gradient(rgba(255,255,255,0.08)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.08)_1px,transparent_1px)] [background-size:32px_32px]" />
+                <div className="absolute top-6 left-6 right-6 flex items-center justify-between">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-foreground/80 px-3 py-1.5 rounded-full bg-background/40 backdrop-blur-md border border-line-strong">
+                    {w.tag}
+                  </span>
+                  <span className="font-mono text-xs text-foreground/60">{w.year}</span>
+                </div>
+                <div className="absolute bottom-6 left-6 right-6">
+                  <div className="font-heading text-4xl md:text-5xl font-extrabold tracking-tight text-foreground group-hover:translate-x-1 transition-transform">
+                    {String(i + 1).padStart(2, "0")}.
+                  </div>
+                </div>
+              </div>
+
+              <div className="p-8 lg:p-10">
+                <h3 className="font-heading text-2xl md:text-3xl font-bold mb-3 group-hover:text-accent transition-colors">
+                  {w.title}
+                </h3>
+                <p className="text-muted-foreground leading-relaxed mb-8 text-sm">{w.desc}</p>
+                <div className="grid grid-cols-3 gap-4 pt-6 border-t border-line">
+                  {w.metrics.map((m) => (
+                    <div key={m.l}>
+                      <div className="font-heading text-xl md:text-2xl font-bold text-gradient-accent tabular-nums">{m.v}</div>
+                      <div className="text-[10px] uppercase tracking-widest text-muted-foreground mt-1">{m.l}</div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
   return (
     <footer className="border-t border-line px-6 lg:px-8 py-12">
       <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
