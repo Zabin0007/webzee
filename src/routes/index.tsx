@@ -61,6 +61,57 @@ const services = [
   },
 ];
 
+const works = [
+  {
+    tag: "Fintech / Web Platform",
+    title: "Veloce Capital",
+    desc: "An institutional-grade investor dashboard with real-time portfolio analytics, scenario modeling, and white-glove onboarding.",
+    metrics: [
+      { v: "3.4x", l: "AUM Growth" },
+      { v: "14wks", l: "To Launch" },
+      { v: "98", l: "Lighthouse" },
+    ],
+    accent: "from-accent/40 via-accent-2/30 to-transparent",
+    year: "2024",
+  },
+  {
+    tag: "Health / Mobile App",
+    title: "Pulse Wellness",
+    desc: "A cross-platform wellness companion blending biometric sync, habit coaching, and a premium content library — featured on the App Store.",
+    metrics: [
+      { v: "250k+", l: "Downloads" },
+      { v: "4.9★", l: "App Rating" },
+      { v: "62%", l: "D30 Retention" },
+    ],
+    accent: "from-accent-2/40 via-accent/20 to-transparent",
+    year: "2024",
+  },
+  {
+    tag: "E-commerce / UI-UX",
+    title: "Maison Noir",
+    desc: "A luxury fashion storefront — bespoke design system, editorial product stories, and a frictionless checkout engineered for conversion.",
+    metrics: [
+      { v: "+187%", l: "Conv. Rate" },
+      { v: "1.2s", l: "LCP" },
+      { v: "42%", l: "AOV Lift" },
+    ],
+    accent: "from-accent/40 via-accent-2/30 to-transparent",
+    year: "2023",
+  },
+  {
+    tag: "SaaS / Growth Marketing",
+    title: "Northwind OS",
+    desc: "A full-funnel growth engagement — SEO foundation, paid acquisition, and lifecycle automation — scaled a B2B SaaS from seed to Series A.",
+    metrics: [
+      { v: "8.6x", l: "Organic Traffic" },
+      { v: "−41%", l: "CAC" },
+      { v: "$12M", l: "Pipeline" },
+    ],
+    accent: "from-accent-2/40 via-accent/20 to-transparent",
+    year: "2023",
+  },
+];
+
 const process = [
   { n: "01", t: "Discover", d: "We immerse in your business — goals, users, technical landscape, competitors." },
   { n: "02", t: "Define", d: "We translate findings into a sharp product strategy and roadmap." },
