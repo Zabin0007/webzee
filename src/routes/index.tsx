@@ -61,6 +61,57 @@ const services = [
   },
 ];
 
+const works = [
+  {
+    tag: "Fintech / Web Platform",
+    title: "Veloce Capital",
+    desc: "An institutional-grade investor dashboard with real-time portfolio analytics, scenario modeling, and white-glove onboarding.",
+    metrics: [
+      { v: "3.4x", l: "AUM Growth" },
+      { v: "14wks", l: "To Launch" },
+      { v: "98", l: "Lighthouse" },
+    ],
+    accent: "from-accent/40 via-accent-2/30 to-transparent",
+    year: "2024",
+  },
+  {
+    tag: "Health / Mobile App",
+    title: "Pulse Wellness",
+    desc: "A cross-platform wellness companion blending biometric sync, habit coaching, and a premium content library — featured on the App Store.",
+    metrics: [
+      { v: "250k+", l: "Downloads" },
+      { v: "4.9★", l: "App Rating" },
+      { v: "62%", l: "D30 Retention" },
+    ],
+    accent: "from-accent-2/40 via-accent/20 to-transparent",
+    year: "2024",
+  },
+  {
+    tag: "E-commerce / UI-UX",
+    title: "Maison Noir",
+    desc: "A luxury fashion storefront — bespoke design system, editorial product stories, and a frictionless checkout engineered for conversion.",
+    metrics: [
+      { v: "+187%", l: "Conv. Rate" },
+      { v: "1.2s", l: "LCP" },
+      { v: "42%", l: "AOV Lift" },
+    ],
+    accent: "from-accent/40 via-accent-2/30 to-transparent",
+    year: "2023",
+  },
+  {
+    tag: "SaaS / Growth Marketing",
+    title: "Northwind OS",
+    desc: "A full-funnel growth engagement — SEO foundation, paid acquisition, and lifecycle automation — scaled a B2B SaaS from seed to Series A.",
+    metrics: [
+      { v: "8.6x", l: "Organic Traffic" },
+      { v: "−41%", l: "CAC" },
+      { v: "$12M", l: "Pipeline" },
+    ],
+    accent: "from-accent-2/40 via-accent/20 to-transparent",
+    year: "2023",
+  },
+];
+
 const process = [
   { n: "01", t: "Discover", d: "We immerse in your business — goals, users, technical landscape, competitors." },
   { n: "02", t: "Define", d: "We translate findings into a sharp product strategy and roadmap." },
@@ -83,6 +134,7 @@ function Index() {
       <Hero />
       <Marquee />
       <Services />
+      <Works />
       <WhyUs />
       <Process />
       <Stats />
@@ -102,6 +154,7 @@ function Nav() {
         </a>
         <div className="hidden md:flex gap-8 text-sm font-medium text-muted-foreground">
           <a href="#services" className="hover:text-foreground transition-colors">Services</a>
+          <a href="#works" className="hover:text-foreground transition-colors">Works</a>
           <a href="#why" className="hover:text-foreground transition-colors">Why Us</a>
           <a href="#process" className="hover:text-foreground transition-colors">Process</a>
           <a href="#contact" className="hover:text-foreground transition-colors">Contact</a>
@@ -332,6 +385,69 @@ function CTA() {
               Book a 30-min Call
             </a>
           </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Works() {
+  return (
+    <section id="works" className="px-6 lg:px-8 py-32 relative overflow-hidden">
+      <div className="max-w-7xl mx-auto">
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-6">
+          <div className="max-w-xl">
+            <span className="text-[10px] uppercase tracking-[0.25em] text-accent font-bold">/ Selected works</span>
+            <h2 className="font-heading text-4xl md:text-5xl font-bold mt-4 mb-4 tracking-tight">
+              Recent <span className="italic text-gradient-accent">case studies</span>.
+            </h2>
+            <p className="text-muted-foreground">
+              A glimpse into the products, platforms and brands we've shaped — engineered for measurable impact.
+            </p>
+          </div>
+          <a href="#contact" className="hidden md:inline-flex items-center gap-2 text-sm font-semibold text-accent hover:gap-3 transition-all">
+            Discuss your project <span aria-hidden>→</span>
+          </a>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+          {works.map((w, i) => (
+            <article
+              key={w.title}
+              className="group relative rounded-3xl border border-line-strong bg-surface overflow-hidden hover:border-accent/50 transition-colors"
+            >
+              <div className={`relative aspect-[16/10] overflow-hidden bg-linear-to-br ${w.accent}`}>
+                <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(255,255,255,0.08),transparent_60%)]" />
+                <div className="absolute inset-0 opacity-20 [background-image:linear-gradient(rgba(255,255,255,0.08)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.08)_1px,transparent_1px)] [background-size:32px_32px]" />
+                <div className="absolute top-6 left-6 right-6 flex items-center justify-between">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-foreground/80 px-3 py-1.5 rounded-full bg-background/40 backdrop-blur-md border border-line-strong">
+                    {w.tag}
+                  </span>
+                  <span className="font-mono text-xs text-foreground/60">{w.year}</span>
+                </div>
+                <div className="absolute bottom-6 left-6 right-6">
+                  <div className="font-heading text-4xl md:text-5xl font-extrabold tracking-tight text-foreground group-hover:translate-x-1 transition-transform">
+                    {String(i + 1).padStart(2, "0")}.
+                  </div>
+                </div>
+              </div>
+
+              <div className="p-8 lg:p-10">
+                <h3 className="font-heading text-2xl md:text-3xl font-bold mb-3 group-hover:text-accent transition-colors">
+                  {w.title}
+                </h3>
+                <p className="text-muted-foreground leading-relaxed mb-8 text-sm">{w.desc}</p>
+                <div className="grid grid-cols-3 gap-4 pt-6 border-t border-line">
+                  {w.metrics.map((m) => (
+                    <div key={m.l}>
+                      <div className="font-heading text-xl md:text-2xl font-bold text-gradient-accent tabular-nums">{m.v}</div>
+                      <div className="text-[10px] uppercase tracking-widest text-muted-foreground mt-1">{m.l}</div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </article>
+          ))}
         </div>
       </div>
     </section>
