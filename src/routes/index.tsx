@@ -454,6 +454,7 @@ function Works() {
   );
 }
 
+function Footer() {
   return (
     <footer className="border-t border-line px-6 lg:px-8 py-12">
       <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
